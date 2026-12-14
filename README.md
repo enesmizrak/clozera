@@ -70,7 +70,7 @@ pnpm run test:integration
 pnpm run build
 ```
 
-CI (.github/workflows/ci.yml) runs the same commands on every push to main and every pull request, with integration tests against a MongoDB 8.0 service.
+CI (.github/workflows/ci.yml) runs the same commands on every push to main and every pull request, with integration tests against a MongoDB 9.0 service.
 
 `pnpm run test:integration` needs the local MongoDB and `backend/.env.test.local`
 (copy `backend/.env.test.example`).
@@ -82,9 +82,12 @@ repository root because both applications use the shared workspace. See
 [doc/docker-usage.md](doc/docker-usage.md).
 Production runs on Coolify behind Cloudflare; see [doc/deployment.md](doc/deployment.md).
 
-Local Docker tracks the latest MongoDB 8.0 patch with `mongo:8.0`, matching the
-Atlas release series. Before changing the MongoDB release series or data volume,
-stop application writes, take a consistent backup and validate a restored copy.
+Compose pulls the latest MongoDB 9.0 and Mailpit 1.35 patches on startup.
+MongoDB uses a fresh `mongodb90-data` volume. The old
+`mongodb80-data` volume remains untouched. To keep existing data, stop application
+writes and use the previous Compose configuration to back up the 8.0 database.
+Follow MongoDB’s supported upgrade path on a copy and verify the data before
+switching over. Never mount the original 8.0 volume directly into MongoDB 9.
 Use `docker compose stop` for ordinary shutdowns; `docker compose down -v` deletes
 the database volume.
 

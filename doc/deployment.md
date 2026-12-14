@@ -141,7 +141,7 @@ network. Coolify shows an internal URL for the database, and Compose resources m
    guide (wildcard hostname, service `http://localhost:80`, SSL Full (strict)).
 3. R2: create a bucket and an API token scoped to it (Object Read & Write). Add it in Coolify
    as S3 storage (endpoint, access key, secret, default region).
-4. MongoDB: create a Coolify MongoDB Database resource (`mongo:8`) with no public port. Enable
+4. MongoDB: create a Coolify MongoDB Database resource (`mongo:9.0` for fresh installations) with no public port. Enable
    scheduled backups to R2 (daily; retention 7 local / 30 in R2). Run one manual backup to
    confirm it lands in R2. Make sure the Compose resource can reach the database's internal
    URL (shared network). Optional: replica set, then `MONGODB_TRANSACTIONS=true`.
