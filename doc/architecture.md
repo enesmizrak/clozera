@@ -8,7 +8,7 @@ Decisions with lasting trade-offs are recorded as ADRs in [../docs/adr](../docs/
 
 ## Workspaces
 
-The repository is an npm workspace with one lockfile.
+The repository is a pnpm workspace with one lockfile.
 
 | Workspace | Purpose |
 | --- | --- |
@@ -20,7 +20,7 @@ The repository is an npm workspace with one lockfile.
 
 All workspaces use TypeScript 7 with `erasableSyntaxOnly`. The API runs its `.ts`
 sources directly with Node's built-in type stripping, so it has no build step;
-`npm run typecheck` runs `tsc` in every workspace. Vite+ provides Vitest, Oxlint
+`pnpm run typecheck` runs `tsc` in every workspace. Vite+ provides Vitest, Oxlint
 (type-aware) and Oxfmt.
 
 ## Request flow
@@ -93,7 +93,7 @@ The transport is chosen by `EMAIL_TRANSPORT`: `resend` (required in production),
 
 passport-local-mongoose stored PBKDF2-SHA256 hashes with 25,000 iterations on the user
 document, far below current guidance. They are deleted rather than migrated.
-`npm run auth:migrate-legacy` lowercases emails, marks the accounts as verified and
+`pnpm run auth:migrate-legacy` lowercases emails, marks the accounts as verified and
 removes the old hash fields; `--notify` sends each learner a password reset link. The
 reset flow creates their Better Auth credential. Users whose lowercased email collides
 with another account are skipped and reported.

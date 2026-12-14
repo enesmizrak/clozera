@@ -153,7 +153,7 @@ network. Coolify shows an internal URL for the database, and Compose resources m
    logins from one network answer 429 on the 11th, and logging in from a phone on mobile
    data still works.
 7. Seed (one time, on the VPS). The production image has no dev dependencies and does not
-   contain `backend/data/seeds/initial-seed.json`, so the `npm run` scripts (whose pre-steps
+   contain `backend/data/seeds/initial-seed.json`, so the `pnpm run` scripts (whose pre-steps
    build the emails package) do not work there. Call `node` directly instead. The working
    directory in the image is `/app/backend`, and the container's own environment
    (`MONGODB_CONNECTION_STRING` and so on) is used. Read the password without leaving it in
@@ -177,6 +177,6 @@ network. Coolify shows an internal URL for the database, and Compose resources m
 Upgrade order for an existing environment:
 
 1. Deploy the API with `BETTER_AUTH_SECRET` and the web app with `API_INTERNAL_URL`.
-2. Run `npm run auth:migrate-legacy -w backend` against the database, review the dry run,
-   then run it again with `-- --apply --notify`.
+2. Run `pnpm --filter @clozera/backend run auth:migrate-legacy` against the database, review the dry run,
+   then run it again with `--apply --notify`.
 3. Optionally drop the unused `sessions` collection.

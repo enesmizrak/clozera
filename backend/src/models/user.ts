@@ -22,7 +22,7 @@ const userSchema = new Schema(
       default: [],
       index: true,
     },
-    // passport-local-mongoose credentials kept until `npm run auth:migrate-legacy` moves them to Better Auth.
+    // passport-local-mongoose credentials kept until `pnpm run auth:migrate-legacy` moves them to Better Auth.
     hash: { type: String, select: false },
     salt: { type: String, select: false },
   },

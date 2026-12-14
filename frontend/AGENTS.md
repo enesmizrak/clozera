@@ -8,4 +8,4 @@
 - Use theme tokens from `src/styles.css`; `@shadcn/lint` rejects raw palette colors and unknown classes.
 - Render learner-authored text with `src/components/markdown.tsx` (raw HTML disabled).
 - Use named imports from `lucide-react` for icons. Import test APIs from `vite-plus/test`.
-- Run `npm run typecheck`, `npm run check`, `npm test` and `npm run build` in `frontend` before completing a change.
+- Run `pnpm run typecheck`, `pnpm run check`, `pnpm test` and `pnpm run build` in `frontend` before completing a change.

@@ -95,8 +95,8 @@ not complete the feature.
   without first focusing an answer button. The listener only grades the active question; it
   does not interfere with text fields, open menus/dialogs, IME, held-key repeats or
   Ctrl/Alt/Meta shortcuts.
-- Check commands: `npm test -w frontend`, `npm run build -w frontend`,
-  `npm run check -w frontend`, `npm run typecheck -w frontend`.
+- Check commands: `pnpm --filter @clozera/frontend test`, `pnpm --filter @clozera/frontend run build`,
+  `pnpm --filter @clozera/frontend run check`, `pnpm --filter @clozera/frontend run typecheck`.
 
 ## In-sentence answer field
 
