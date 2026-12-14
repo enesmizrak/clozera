@@ -45,7 +45,7 @@ describe('useChoiceHotkeys', () => {
       <>
         <Harness pick={pick} />
         <div hidden>
-          {/* Mirrors the closed Base UI Select popup. */}
+          {/* A closed select popup can remain mounted. */}
           {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role */}
           <div role="listbox" aria-label="Closed" />
         </div>

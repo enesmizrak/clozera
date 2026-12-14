@@ -1,20 +1,21 @@
 # Development image. Build from the repository root: the API uses the shared workspace package.
-FROM node:24.22.1-alpine
+FROM node:26.15-alpine
 
 WORKDIR /app
+RUN npm install --global pnpm@12.29.0
 
-COPY package.json package-lock.json tsconfig.base.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/emails/package.json packages/emails/
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --workspace @clozera/backend --workspace @clozera/emails --include-workspace-root
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm --filter . --filter @clozera/backend... install --frozen-lockfile
 
 COPY tooling ./tooling
 COPY packages/shared ./packages/shared
 COPY packages/emails ./packages/emails
 COPY backend ./backend
-RUN npm run build --workspace @clozera/emails
+RUN pnpm --filter @clozera/emails run build
 
 WORKDIR /app/backend
 EXPOSE 3000

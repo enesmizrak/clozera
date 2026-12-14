@@ -10,10 +10,10 @@
   reading column. Collection lists use `collection-grid`.
 - Mode selection: `selection-card` is applied on top of shadcn `Label` and `RadioGroupItem`.
   Its appearance derives from the `data-selected` and `data-disabled` states.
-- Controls come from the official shadcn sources in `frontend/src/components/ui` (Base UI,
-  `base-vega` style). When a new control is needed, add it through the official CLI with the
-  existing `components.json`. App-specific shared flows compose these controls. Base UI uses
-  `render` instead of `asChild`; use the `buttonVariants()` classes to style links as buttons.
+- Controls come from the official shadcn sources in `frontend/src/components/ui` (Vercel UI SDK,
+  `ui-sdk-vega` style). When a new control is needed, add it through the official CLI with the
+  existing `components.json`. For controls missing from shadcn, use `@ui-sdk/react` directly.
+  Use the `buttonVariants()` classes to style links as buttons.
 - The `@shadcn/lint` rules (inside Oxlint) reject raw Tailwind colors, unknown classes and
   dynamic class strings; arbitrary values produce warnings.
 - Forms are built with TanStack Form and shadcn `Field` components (`src/components/form.tsx`);
@@ -95,8 +95,8 @@ not complete the feature.
   without first focusing an answer button. The listener only grades the active question; it
   does not interfere with text fields, open menus/dialogs, IME, held-key repeats or
   Ctrl/Alt/Meta shortcuts.
-- Check commands: `npm test -w frontend`, `npm run build -w frontend`,
-  `npm run check -w frontend`, `npm run typecheck -w frontend`.
+- Check commands: `pnpm --filter @clozera/frontend test`, `pnpm --filter @clozera/frontend run build`,
+  `pnpm --filter @clozera/frontend run check`, `pnpm --filter @clozera/frontend run typecheck`.
 
 ## In-sentence answer field
 

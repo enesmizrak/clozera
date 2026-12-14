@@ -141,7 +141,7 @@ network. Coolify shows an internal URL for the database, and Compose resources m
    guide (wildcard hostname, service `http://localhost:80`, SSL Full (strict)).
 3. R2: create a bucket and an API token scoped to it (Object Read & Write). Add it in Coolify
    as S3 storage (endpoint, access key, secret, default region).
-4. MongoDB: create a Coolify MongoDB Database resource (`mongo:8`) with no public port. Enable
+4. MongoDB: create a Coolify MongoDB Database resource (`mongo:9.0` for fresh installations) with no public port. Enable
    scheduled backups to R2 (daily; retention 7 local / 30 in R2). Run one manual backup to
    confirm it lands in R2. Make sure the Compose resource can reach the database's internal
    URL (shared network). Optional: replica set, then `MONGODB_TRANSACTIONS=true`.
@@ -153,7 +153,7 @@ network. Coolify shows an internal URL for the database, and Compose resources m
    logins from one network answer 429 on the 11th, and logging in from a phone on mobile
    data still works.
 7. Seed (one time, on the VPS). The production image has no dev dependencies and does not
-   contain `backend/data/seeds/initial-seed.json`, so the `npm run` scripts (whose pre-steps
+   contain `backend/data/seeds/initial-seed.json`, so the `pnpm run` scripts (whose pre-steps
    build the emails package) do not work there. Call `node` directly instead. The working
    directory in the image is `/app/backend`, and the container's own environment
    (`MONGODB_CONNECTION_STRING` and so on) is used. Read the password without leaving it in
@@ -177,6 +177,6 @@ network. Coolify shows an internal URL for the database, and Compose resources m
 Upgrade order for an existing environment:
 
 1. Deploy the API with `BETTER_AUTH_SECRET` and the web app with `API_INTERNAL_URL`.
-2. Run `npm run auth:migrate-legacy -w backend` against the database, review the dry run,
-   then run it again with `-- --apply --notify`.
+2. Run `pnpm --filter @clozera/backend run auth:migrate-legacy` against the database, review the dry run,
+   then run it again with `--apply --notify`.
 3. Optionally drop the unused `sessions` collection.

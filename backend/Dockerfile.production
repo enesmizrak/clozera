@@ -1,31 +1,33 @@
 # Build from the repository root: docker build -f backend/Dockerfile.production .
 # Node runs the TypeScript sources directly (type stripping). Only the TSX email templates
 # need a build step, which runs in the first stage.
-FROM node:24.22.1-alpine AS emails
+FROM node:26.15-alpine AS emails
 
 WORKDIR /app
-COPY package.json package-lock.json tsconfig.base.json ./
+RUN npm install --global pnpm@12.29.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/emails/package.json packages/emails/
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --workspace @clozera/emails --include-workspace-root
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm --filter . --filter @clozera/emails... install --frozen-lockfile
 COPY tooling ./tooling
 COPY packages/emails ./packages/emails
-RUN npm run build --workspace @clozera/emails
+RUN pnpm --filter @clozera/emails run build
 
 
-FROM node:24.22.1-alpine
+FROM node:26.15-alpine
 
 ENV NODE_ENV=production
 WORKDIR /app
+RUN npm install --global pnpm@12.29.0
 
-COPY package.json package-lock.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/emails/package.json packages/emails/
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --omit=dev --ignore-scripts --workspace @clozera/backend && npm cache clean --force
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm --filter @clozera/backend... install --frozen-lockfile --prod --ignore-scripts
 
 COPY --from=emails /app/packages/emails/dist ./packages/emails/dist
 COPY packages/shared/src ./packages/shared/src

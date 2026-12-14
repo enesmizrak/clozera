@@ -6,21 +6,21 @@ run directly by Node's type stripping (no build step). See
 
 ## Commands
 
-Run from this directory, or from the repository root with `-w backend`.
+Run from this directory, or from the repository root with `pnpm --filter @clozera/backend run <script>`.
 
-| Command                       | Behavior                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------- |
-| `npm run dev`                 | Start the API with Node's watcher, loading `.env`                               |
-| `npm start`                   | Start the API (production; environment comes from the platform)                 |
-| `npm run typecheck`           | Type-check with TypeScript 7                                                    |
-| `npm run check`               | Check formatting and type-aware lint with Vite+                                 |
-| `npm test`                    | Run unit tests                                                                  |
-| `npm run test:integration`    | Run integration tests against the local test database                           |
-| `npm run test:all`            | Run both projects                                                               |
-| `npm run test:coverage`       | Collect unit-test coverage                                                      |
-| `npm run admin:upsert`        | Create or update the admin from `ADMIN_*` variables                             |
-| `npm run seed:initials`       | Upsert languages, pairs and official collections from `data/seeds`              |
-| `npm run auth:migrate-legacy` | Move passport-local-mongoose credentials to Better Auth (`-- --apply` to write) |
+| Command                        | Behavior                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| `pnpm run dev`                 | Start the API with Node's watcher, loading `.env`                            |
+| `pnpm start`                   | Start the API (production; environment comes from the platform)              |
+| `pnpm run typecheck`           | Type-check with TypeScript 7                                                 |
+| `pnpm run check`               | Check formatting and type-aware lint with Vite+                              |
+| `pnpm test`                    | Run unit tests                                                               |
+| `pnpm run test:integration`    | Run integration tests against the local test database                        |
+| `pnpm run test:all`            | Run both projects                                                            |
+| `pnpm run test:coverage`       | Collect unit-test coverage                                                   |
+| `pnpm run admin:upsert`        | Create or update the admin from `ADMIN_*` variables                          |
+| `pnpm run seed:initials`       | Upsert languages, pairs and official collections from `data/seeds`           |
+| `pnpm run auth:migrate-legacy` | Move passport-local-mongoose credentials to Better Auth (`--apply` to write) |
 
 ## Layout
 

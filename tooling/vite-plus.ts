@@ -25,7 +25,7 @@ export const fmt: FmtConfig = {
   arrowParens: 'avoid',
   trailingComma: 'es5',
   sortPackageJson: false,
-  ignorePatterns: ['coverage/', 'dist/', '.output/', 'package-lock.json', 'data/', '**/routeTree.gen.ts'],
+  ignorePatterns: ['coverage/', 'dist/', '.output/', 'data/', '**/routeTree.gen.ts'],
 }
 
 export const baseRules: NonNullable<LintConfig['rules']> = {

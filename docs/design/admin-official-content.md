@@ -126,4 +126,4 @@ Frontend: a test that the admin route redirects when `user.role` is not `admin`,
 5. For a learner collection reached through admin routes: 404 (proposed) or 403 for consistency with learner routes?
 6. Is group CRUD needed in the first version, or is the import enough?
 7. Is the role check alone enough, or should admin routes be rate-limited or require a recent sign-in?
-8. Admins are created today with the `npm run admin:upsert -w backend` script (`backend/scripts/upsert-admin.ts`). Is a promote and demote endpoint wanted, or does that stay out of the API?
+8. Admins are created today with the `pnpm --filter @clozera/backend run admin:upsert` script (`backend/scripts/upsert-admin.ts`). Is a promote and demote endpoint wanted, or does that stay out of the API?

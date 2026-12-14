@@ -1,34 +1,36 @@
 # Build from the repository root: docker build -f frontend/Dockerfile.production .
-FROM node:24.22.1-alpine AS build
+FROM node:26.15-alpine AS build
 
 WORKDIR /app
+RUN npm install --global pnpm@12.29.0
 
-COPY package.json package-lock.json tsconfig.base.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/emails/package.json packages/emails/
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --workspace @clozera/frontend --include-workspace-root
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm --filter . --filter @clozera/frontend... install --frozen-lockfile
 
 COPY tooling ./tooling
 COPY packages/shared ./packages/shared
 COPY frontend ./frontend
-RUN npm run build --workspace @clozera/frontend
+RUN pnpm --filter @clozera/frontend run build
 
 
-FROM node:24.22.1-alpine
+FROM node:26.15-alpine
 
 ENV NODE_ENV=production
 # Cloud Run sets PORT; srvx reads it. The browser reaches the API through this server's /api proxy.
 ENV PORT=8080
 WORKDIR /app
+RUN npm install --global pnpm@12.29.0
 
-COPY package.json package-lock.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/emails/package.json packages/emails/
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --omit=dev --ignore-scripts --workspace @clozera/frontend && npm cache clean --force
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm --filter @clozera/frontend... install --frozen-lockfile --prod --ignore-scripts
 
 COPY --from=build /app/frontend/dist ./frontend/dist
 
@@ -36,4 +38,4 @@ WORKDIR /app/frontend
 USER node
 EXPOSE 8080
 
-CMD ["npx", "srvx", "serve", "--prod", "--entry", "./dist/server/server.js", "--static", "../client"]
+CMD ["./node_modules/.bin/srvx", "serve", "--prod", "--entry", "./dist/server/server.js", "--static", "../client"]

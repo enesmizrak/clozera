@@ -2,7 +2,7 @@
 import { migrateLegacyCredentials } from '../src/auth/legacy-migration.ts'
 import { runScript } from './lib/run-script.ts'
 
-const USAGE = 'Usage: npm run auth:migrate-legacy -- [--apply] [--notify]'
+const USAGE = 'Usage: pnpm run auth:migrate-legacy [--apply] [--notify]'
 const args = process.argv.slice(2)
 if (
   args.some(arg => arg !== '--apply' && arg !== '--notify') ||

@@ -1,6 +1,6 @@
 # Local development with Docker
 
-Run Clozera's frontend, backend, and MongoDB services together with Docker
+Run Clozera's frontend, backend, Mailpit, and MongoDB services together with Docker
 Compose. Run the following commands from the project root, where
 `docker-compose.yml` is located.
 
@@ -24,13 +24,24 @@ Compose. Run the following commands from the project root, where
 - Ports `5173`, `3000`, `27017`, `1025` and `8025` must be available. For example, stop any
   local Vite server before starting the frontend container.
 
+## Patch updates and existing databases
+
+`docker compose up -d` checks for new `mongo:9.0` and `axllent/mailpit:v1.35`
+images and recreates affected containers. Docker checks the registry on each run
+and reuses layers already present locally. Running containers keep their current
+images until you run Compose again. Use `docker compose build --pull` to pick up
+patches from `node:26.15-alpine` when rebuilding.
+
+MongoDB 9 uses a separate `mongodb90-data` volume.
+See the [upgrade notes](../README.md#docker) before moving existing 8.0 data.
+
 ## Starting the services
 
 ```bash
 docker compose up -d --build
 ```
 
-This command builds the application images and starts all three services in
+This command builds the application images and starts all four services in
 the background:
 
 | Service | Address |
@@ -78,7 +89,7 @@ empty on the first run; the startup command does not automatically seed it.
 docker compose stop
 ```
 
-This command stops the frontend, backend, and MongoDB containers. It preserves
+This command stops the frontend, backend, Mailpit, and MongoDB containers. It preserves
 the containers and the volume storing MongoDB data, so the data remains available
 the next time you start the services.
 
