@@ -124,7 +124,7 @@ deleting update every view at once. Pin, edit and delete are optimistic and roll
 on failure; creation waits for the server-assigned id. Signing out cleans up every
 collection and clears the Query cache.
 
-UI primitives in `src/components/ui` come from the shadcn CLI with the Base UI `base-vega`
+UI primitives in `src/components/ui` come from the shadcn CLI with the Vercel UI SDK `ui-sdk-vega`
 style. `@shadcn/lint` runs inside Oxlint and rejects raw palette colors, unknown classes
 and dynamic class strings; arbitrary values are warnings.
 

@@ -1,6 +1,6 @@
 # Clozera web app
 
-TanStack Start application (React 19, TypeScript 7) with shadcn/ui on Base UI and
+TanStack Start application (React 19, TypeScript 7) with shadcn/ui on Vercel UI SDK and
 Tailwind CSS v4. See [doc/architecture.md](../doc/architecture.md) for how data,
 routing and state are split.
 
@@ -31,6 +31,6 @@ pnpm test
 - Shareable navigation state belongs in validated search params.
 - Forms use `useAppForm` from `src/components/form.tsx` with schemas from `@clozera/shared`.
 - Add UI primitives with `pnpm exec shadcn add <component>`; `components.json` uses the
-  Base UI `base-vega` style. Theme tokens are in `src/styles.css`.
+  Vercel UI SDK `ui-sdk-vega` style. Theme tokens are in `src/styles.css`.
 
 See [the shared UI and practice standards](../doc/frontend-ui.md).

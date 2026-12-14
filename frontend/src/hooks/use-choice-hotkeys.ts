@@ -4,7 +4,7 @@ const CHOICE_KEYS = ['1', '2', '3', '4'] as const
 const OVERLAY_SELECTOR =
   'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]'
 
-/** Base UI keeps closed popups mounted inside a `hidden` positioner, so only visible ones count. */
+/** Ignore hidden popups that stay mounted after dismissal. */
 function overlayOpen() {
   return [...document.querySelectorAll(OVERLAY_SELECTOR)].some(overlay => !overlay.closest('[hidden]'))
 }
