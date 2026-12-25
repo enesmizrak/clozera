@@ -2,7 +2,7 @@
 FROM node:26.15-alpine
 
 WORKDIR /app
-RUN npm install --global pnpm@12.29.0
+RUN npm install --global pnpm@12.30.1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/

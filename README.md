@@ -30,7 +30,7 @@ tooling           Lint and format settings shared by every workspace
 
 ## Development
 
-Use Node.js 26 or newer (see `.node-version` files) and pnpm 12.29.0. Install once from the root:
+Use Node.js 26 or newer (see `.node-version` files) and pnpm 12.30.1. Install once from the root:
 
 ```sh
 pnpm install --frozen-lockfile

@@ -31,15 +31,15 @@
   "dependencies": {
     "@clozera/emails": "workspace:*",
     "@clozera/shared": "workspace:*",
-    "better-auth": "^1.7.30",
+    "better-auth": "^1.7.32",
     "cors": "^2.8.6",
-    "effect": "^4.2.1",
+    "effect": "^4.2.2",
     "express": "^5.3.0",
-    "mongodb": "~7.10.0",
-    "mongoose": "^9.13.4",
+    "mongodb": "~7.10.1",
+    "mongoose": "^9.13.6",
     "morgan": "^1.12.1",
-    "nodemailer": "^10.6.7",
-    "resend": "^6.44.0",
+    "nodemailer": "^11.2.0",
+    "resend": "^6.51.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -47,11 +47,10 @@
     "@types/express": "^5.0.6",
     "@types/morgan": "^1.9.10",
     "@types/node": "^26.6.12",
-    "@types/nodemailer": "^8.0.2",
     "@types/supertest": "^7.2.1",
     "@vitest/coverage-v8": "5.1.2",
     "supertest": "^7.3.2",
-    "typescript": "^7.0.2",
-    "vite-plus": "1.10.0"
+    "typescript": "^7.1.2",
+    "vite-plus": "1.12.0"
   }
 }

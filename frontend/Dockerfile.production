@@ -2,7 +2,7 @@
 FROM node:26.15-alpine AS build
 
 WORKDIR /app
-RUN npm install --global pnpm@12.29.0
+RUN npm install --global pnpm@12.30.1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
@@ -23,7 +23,7 @@ ENV NODE_ENV=production
 # Cloud Run sets PORT; srvx reads it. The browser reaches the API through this server's /api proxy.
 ENV PORT=8080
 WORKDIR /app
-RUN npm install --global pnpm@12.29.0
+RUN npm install --global pnpm@12.30.1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/shared/package.json packages/shared/
