@@ -1,9 +1,9 @@
 import { Outlet, createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { PageSpinner } from '@/components/page-status'
-import { AppHeader } from '@/components/site-header'
-import { ensureLearnerScope, resetLearnerData } from '@/data/collections'
+import { AppHeader } from '@/components/app-header'
 import { languagePairsQuery } from '@/data/languages'
+import { ensureLearnerScope, resetLearnerData } from '@/data/learner-scope'
 import { endLearnerSession } from '@/data/learner-session'
 import { sessionQuery, useSessionUser } from '@/data/session'
 

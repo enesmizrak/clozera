@@ -1,20 +1,17 @@
 import { Link, createFileRoute, redirect } from '@tanstack/react-router'
 import { CircleCheck, TriangleAlert } from 'lucide-react'
-import { z } from 'zod'
 import { PublicLayout } from '@/components/public-layout'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { homePathFor, safeRedirect, sessionQuery } from '@/data/session'
+import { emailVerifiedSearchSchema } from '@/lib/search-params'
 
 /**
  * Landing page for email verification links. Better Auth verifies the token, signs the learner in
  * and redirects here, or adds `?error=` when the link is invalid or expired.
  */
 export const Route = createFileRoute('/email-verified')({
-  validateSearch: z.object({
-    error: z.string().optional().catch(undefined),
-    redirect: z.string().optional().catch(undefined),
-  }),
+  validateSearch: emailVerifiedSearchSchema,
   beforeLoad: async ({ context, search }) => {
     if (search.error) return
     const user = await context.queryClient.fetchQuery({ ...sessionQuery, staleTime: 0 })

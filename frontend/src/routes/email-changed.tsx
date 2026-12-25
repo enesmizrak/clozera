@@ -1,18 +1,18 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { MailCheck, TriangleAlert } from 'lucide-react'
-import { z } from 'zod'
 import { PublicLayout } from '@/components/public-layout'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { sessionQuery } from '@/data/session'
+import { emailChangedSearchSchema } from '@/lib/search-params'
 
 /**
  * Both email change links land here: the approval from the current address, then the
  * confirmation from the new one. The session shows which address the account uses now.
  */
 export const Route = createFileRoute('/email-changed')({
-  validateSearch: z.object({ error: z.string().optional().catch(undefined) }),
+  validateSearch: emailChangedSearchSchema,
   loader: ({ context }) => context.queryClient.fetchQuery({ ...sessionQuery, staleTime: 0 }),
   head: () => ({ meta: [{ title: 'Email change · Clozera' }] }),
   component: EmailChangedPage,

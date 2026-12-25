@@ -2,7 +2,6 @@ import { type SentenceDto, sentenceParts } from '@clozera/shared'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, Check, Eye, Lightbulb, RotateCcw, X } from 'lucide-react'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
-import { z } from 'zod'
 import { Markdown } from '@/components/markdown'
 import { PageSpinner } from '@/components/page-status'
 import { Badge } from '@/components/ui/badge'
@@ -11,22 +10,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { useChoiceHotkeys } from '@/hooks/use-choice-hotkeys'
+import { useCollectionSentences, useCurrentCollection } from '@/hooks/use-collection-data'
 import { type PracticeSession, usePracticeSession } from '@/hooks/use-practice-session'
 import { practiceModeOption } from '@/lib/practice-options'
-import {
-  DEFAULT_SESSION_LIMIT,
-  PRACTICE_MODES,
-  type PracticeMode,
-  practiceModeFromValue,
-  sessionLimitFromValue,
-} from '@/lib/practice-session'
+import { PRACTICE_MODES, type PracticeMode } from '@/lib/practice-session'
+import { practiceSearchSchema } from '@/lib/search-params'
 import { cn } from '@/lib/utils'
-import { useCollectionSentences, useCurrentCollection } from './route'
-
-const practiceSearchSchema = z.object({
-  mode: z.string().optional().transform(practiceModeFromValue).catch(PRACTICE_MODES.typed),
-  limit: z.coerce.number().optional().transform(sessionLimitFromValue).catch(DEFAULT_SESSION_LIMIT),
-})
 
 export const Route = createFileRoute('/_app/dashboard/collections/$collectionId/practice')({
   validateSearch: practiceSearchSchema,

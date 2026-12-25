@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { PRACTICE_ACTIVITY_OPTIONS, PRACTICE_MODE_OPTIONS } from '@/lib/practice-options'
-import { SESSION_LIMIT_OPTIONS, practiceModeFromValue, sessionLimitFromValue } from '@/lib/practice-session'
+import { SESSION_LIMIT_OPTIONS, practiceModeSchema, sessionLimitSchema } from '@/lib/practice-session'
 import { usePreferences } from '@/stores/preferences'
 
 const limitItems = SESSION_LIMIT_OPTIONS.map(value => ({ value: String(value), label: String(value) }))
@@ -73,7 +73,7 @@ export function PracticeDialog({
           <legend className="mb-3 text-sm font-semibold">How would you like to practice?</legend>
           <RadioGroup
             value={mode}
-            onValueChange={value => setPracticeDefaults(practiceModeFromValue(value), limit)}
+            onValueChange={value => setPracticeDefaults(practiceModeSchema.parse(value), limit)}
             aria-label="Practice mode"
             className="gap-3"
           >
@@ -115,7 +115,7 @@ export function PracticeDialog({
           <Select
             items={limitItems}
             value={String(limit)}
-            onValueChange={value => setPracticeDefaults(mode, sessionLimitFromValue(value))}
+            onValueChange={value => setPracticeDefaults(mode, sessionLimitSchema.parse(value))}
           >
             <SelectTrigger id="session-size" className="w-24">
               <SelectValue />

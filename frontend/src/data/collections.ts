@@ -10,6 +10,7 @@ import { queryCollectionOptions } from '@tanstack/query-db-collection'
 import { queryOptions } from '@tanstack/react-query'
 import { createCollection } from '@tanstack/react-db'
 import { api } from '@/lib/api'
+import { libraries, sentenceLists } from './learner-scope'
 import { getQueryClient } from './query-client'
 
 /**
@@ -77,11 +78,8 @@ function createSentencesCollection(collectionId: string) {
   )
 }
 
-type LibraryCollection = ReturnType<typeof createLibraryCollection>
-type SentencesCollection = ReturnType<typeof createSentencesCollection>
-
-const libraries = new Map<string, LibraryCollection>()
-const sentenceLists = new Map<string, SentencesCollection>()
+export type LibraryCollection = ReturnType<typeof createLibraryCollection>
+export type SentencesCollection = ReturnType<typeof createSentencesCollection>
 
 /** Every collection the learner can see in one language pair: official, owned and community. */
 export function libraryCollection(languagePair: string): LibraryCollection {
@@ -108,25 +106,6 @@ export const collectionQuery = (collectionId: string) =>
     queryKey: ['collection', collectionId],
     queryFn: ({ signal }) => api.collection(collectionId, signal),
   })
-
-let loadedFor: string | null = null
-
-/** Drops learner data loaded for someone else, e.g. after a different learner signs in on this tab. */
-export async function ensureLearnerScope(userId: string): Promise<void> {
-  if (loadedFor !== null && loadedFor !== userId) await resetLearnerData()
-  loadedFor = userId
-}
-
-/** Learner data must not survive a sign-out: drop every collection and cached query. */
-export async function resetLearnerData(): Promise<void> {
-  loadedFor = null
-  const collections = [...libraries.values(), ...sentenceLists.values()]
-  libraries.clear()
-  sentenceLists.clear()
-  await Promise.all(collections.map(collection => collection.cleanup({ dependents: true })))
-  // Keep the (now signed-out) session entry; drop everything learner-specific.
-  getQueryClient().removeQueries({ predicate: query => query.queryKey[0] !== 'session' })
-}
 
 function libraryOf(collection: Pick<CollectionDto, 'languagePair'>): LibraryCollection {
   if (!collection.languagePair) throw new Error('Collection has no language pair.')

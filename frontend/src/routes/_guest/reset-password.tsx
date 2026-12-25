@@ -2,20 +2,17 @@ import { resetPasswordSchema } from '@clozera/shared'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
-import { z } from 'zod'
 import { FormError, useAppForm } from '@/components/form'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { FieldGroup } from '@/components/ui/field'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
+import { resetPasswordSearchSchema } from '@/lib/search-params'
 
 /** Better Auth redirects here from the emailed link with `?token=` or `?error=INVALID_TOKEN`. */
 export const Route = createFileRoute('/_guest/reset-password')({
-  validateSearch: z.object({
-    token: z.string().optional().catch(undefined),
-    error: z.string().optional().catch(undefined),
-  }),
+  validateSearch: resetPasswordSearchSchema,
   head: () => ({ meta: [{ title: 'Choose a new password · Clozera' }] }),
   component: ResetPasswordPage,
 })

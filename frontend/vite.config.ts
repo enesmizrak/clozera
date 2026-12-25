@@ -9,6 +9,19 @@ const isTest = Boolean(process.env.VITEST)
 export default defineConfig({
   server: { port: 5173 },
   resolve: { tsconfigPaths: true },
+  // Keep the React runtime cacheable across changes to the route tree.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-runtime', test: /\/node_modules\/(react|react-dom|scheduler)\// },
+            { name: 'app', tags: ['$initial'] },
+          ],
+        },
+      },
+    },
+  },
   // TanStack Start owns the app entry, SSR build and file routes; tests render components directly.
   plugins: lazyPlugins(() => [tailwindcss(), ...(isTest ? [] : [tanstackStart()]), react()]),
   test: {

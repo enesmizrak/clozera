@@ -2,21 +2,18 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { MailCheck } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { z } from 'zod'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/spinner'
+import { safeRedirect } from '@/data/session'
 import { useCooldown } from '@/hooks/use-cooldown'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
-import { safeRedirect } from '@/data/session'
+import { checkEmailSearchSchema } from '@/lib/search-params'
 import { verificationCallbackURL } from './-auth'
 
 export const Route = createFileRoute('/_guest/check-email')({
-  validateSearch: z.object({
-    email: z.string().optional().catch(undefined),
-    redirect: z.string().optional().catch(undefined),
-  }),
+  validateSearch: checkEmailSearchSchema,
   head: () => ({ meta: [{ title: 'Check your email · Clozera' }] }),
   component: CheckEmailPage,
 })

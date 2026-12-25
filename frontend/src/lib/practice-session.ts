@@ -1,4 +1,5 @@
 import type { SentenceDto } from '@clozera/shared'
+import { z } from 'zod/mini'
 
 export const DEFAULT_SESSION_LIMIT = 10
 const DEFAULT_CHOICE_COUNT = 4
@@ -11,20 +12,16 @@ export const PRACTICE_MODES = {
   flashcard: 'flashcard',
 } as const
 
-export type PracticeMode = (typeof PRACTICE_MODES)[keyof typeof PRACTICE_MODES]
+export const practiceModeSchema = z.catch(z.enum(PRACTICE_MODES), PRACTICE_MODES.typed)
+export type PracticeMode = z.infer<typeof practiceModeSchema>
+
+const numericLimit = z.pipe(z.union([z.string(), z.number()]), z.transform(Number))
+export const sessionLimitSchema = z.catch(
+  z.pipe(numericLimit, z.literal(SESSION_LIMIT_OPTIONS)),
+  DEFAULT_SESSION_LIMIT
+)
 
 type Random = () => number
-
-export function practiceModeFromValue(value: unknown): PracticeMode {
-  return Object.values(PRACTICE_MODES).includes(value as PracticeMode)
-    ? (value as PracticeMode)
-    : PRACTICE_MODES.typed
-}
-
-export function sessionLimitFromValue(value: unknown): number {
-  const limit = Number(value)
-  return (SESSION_LIMIT_OPTIONS as readonly number[]).includes(limit) ? limit : DEFAULT_SESSION_LIMIT
-}
 
 export function normalizedAnswer(value: string | null | undefined): string {
   return (value ?? '').trim().toLocaleLowerCase()

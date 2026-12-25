@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vite-plus/test'
-import { ensureLearnerScope } from './collections'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
+import { libraryCollection, sentencesCollection } from './collections'
+import { ensureLearnerScope, resetLearnerData } from './learner-scope'
 import { endLearnerSession, notifySessionLost, onSessionLost } from './learner-session'
 import { getQueryClient } from './query-client'
 
@@ -53,6 +54,11 @@ describe('endLearnerSession', () => {
 })
 
 describe('ensureLearnerScope', () => {
+  afterEach(async () => {
+    await resetLearnerData()
+    getQueryClient().clear()
+  })
+
   it('keeps data for the same learner and drops it for a different one', async () => {
     const client = getQueryClient()
     client.setQueryData(['collection', 'x'], {})
@@ -63,5 +69,24 @@ describe('ensureLearnerScope', () => {
     await ensureLearnerScope('b')
     expect(client.getQueryData(['collection', 'x'])).toBeUndefined()
     expect(client.getQueryData(['session'])).toEqual({ id: 'a' })
+  })
+
+  it('reuses live collections until the learner changes or signs out', async () => {
+    await ensureLearnerScope('a')
+    const library = libraryCollection('deu-eng')
+    const sentences = sentencesCollection('x')
+    await ensureLearnerScope('a')
+    expect(libraryCollection('deu-eng')).toBe(library)
+    expect(sentencesCollection('x')).toBe(sentences)
+
+    await ensureLearnerScope('b')
+    const nextLibrary = libraryCollection('deu-eng')
+    const nextSentences = sentencesCollection('x')
+    expect(nextLibrary).not.toBe(library)
+    expect(nextSentences).not.toBe(sentences)
+
+    await resetLearnerData()
+    expect(libraryCollection('deu-eng')).not.toBe(nextLibrary)
+    expect(sentencesCollection('x')).not.toBe(nextSentences)
   })
 })

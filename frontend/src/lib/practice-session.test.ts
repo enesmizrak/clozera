@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vite-plus/test'
 import {
   answerMatchesSentence,
   choiceSlotsForSentence,
-  practiceModeFromValue,
-  sessionLimitFromValue,
+  practiceModeSchema,
+  sessionLimitSchema,
   sessionSentencesFromCollection,
 } from './practice-session'
 
 describe('practice session', () => {
   it('normalizes mode values', () => {
-    expect(practiceModeFromValue('choice')).toBe('choice')
-    expect(practiceModeFromValue('flashcard')).toBe('flashcard')
-    expect(practiceModeFromValue('anything-else')).toBe('typed')
+    expect(practiceModeSchema.parse('choice')).toBe('choice')
+    expect(practiceModeSchema.parse('flashcard')).toBe('flashcard')
+    expect(practiceModeSchema.parse('anything-else')).toBe('typed')
   })
 
   it('matches typed answers against the cloze and alternatives', () => {
@@ -63,9 +63,9 @@ describe('practice session', () => {
   })
 
   it('accepts supported round sizes and falls back for invalid URL values', () => {
-    expect(sessionLimitFromValue('5')).toBe(5)
-    expect(sessionLimitFromValue('20')).toBe(20)
-    for (const value of [null, '', 'NaN', '-1', '999', 'Infinity'])
-      expect(sessionLimitFromValue(value)).toBe(10)
+    expect(sessionLimitSchema.parse('5')).toBe(5)
+    expect(sessionLimitSchema.parse('20')).toBe(20)
+    for (const value of [null, '', 'NaN', '-1', '999', 'Infinity', [5], { toString: '5' }])
+      expect(sessionLimitSchema.parse(value)).toBe(10)
   })
 })

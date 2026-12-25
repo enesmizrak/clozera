@@ -2,16 +2,16 @@ import { forgotPasswordSchema } from '@clozera/shared'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { MailCheck } from 'lucide-react'
 import { useState } from 'react'
-import { z } from 'zod'
 import { FormError, useAppForm } from '@/components/form'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { FieldGroup } from '@/components/ui/field'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
+import { forgotPasswordSearchSchema } from '@/lib/search-params'
 
 export const Route = createFileRoute('/_guest/forgot-password')({
-  validateSearch: z.object({ email: z.string().optional().catch(undefined) }),
+  validateSearch: forgotPasswordSearchSchema,
   head: () => ({ meta: [{ title: 'Forgot password · Clozera' }] }),
   component: ForgotPasswordPage,
 })

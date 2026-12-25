@@ -30,8 +30,8 @@ import {
   removeSentence,
   saveCollectionDetails,
 } from '@/data/collections'
+import { useCollectionSentences, useCurrentCollection } from '@/hooks/use-collection-data'
 import { errorMessage } from '@/lib/api'
-import { useCollectionSentences, useCurrentCollection } from './route'
 
 export const Route = createFileRoute('/_app/dashboard/collections/$collectionId/')({
   component: CollectionPage,

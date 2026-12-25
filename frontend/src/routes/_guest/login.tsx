@@ -8,7 +8,8 @@ import { FieldGroup } from '@/components/ui/field'
 import { homePathFor, safeRedirect, sessionQuery } from '@/data/session'
 import { authClient } from '@/lib/auth-client'
 import { authErrorMessage } from '@/lib/auth-errors'
-import { authSearchSchema, verificationCallbackURL } from './-auth'
+import { authSearchSchema } from '@/lib/search-params'
+import { verificationCallbackURL } from './-auth'
 
 export const Route = createFileRoute('/_guest/login')({
   validateSearch: authSearchSchema,

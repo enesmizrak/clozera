@@ -3,7 +3,6 @@ import { eq, useLiveQuery } from '@tanstack/react-db'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ArrowRight, BookOpen, LayoutDashboard, Library, Plus, Search, X } from 'lucide-react'
 import { useState } from 'react'
-import { z } from 'zod'
 import { CollectionCard } from '@/components/collection-card'
 import { CollectionForm } from '@/components/collection-form'
 import { LibraryChart } from '@/components/library-chart'
@@ -32,15 +31,11 @@ import {
   filterCollectionShelves,
   sortCollections,
 } from '@/lib/collection-shelves'
+import { type DashboardSearch, dashboardSearchSchema } from '@/lib/search-params'
 import { type CollectionSort, usePreferences } from '@/stores/preferences'
 
-// Optional so plain links to /dashboard stay valid; defaults are applied when reading.
-const dashboardSearchSchema = z.object({
-  tab: z.enum(['dashboard', 'collections']).optional().catch(undefined),
-  q: z.string().optional().catch(undefined),
-})
-
 export const Route = createFileRoute('/_app/dashboard/')({
+  codeSplitGroupings: [['loader'], ['component']],
   validateSearch: dashboardSearchSchema,
   loader: async ({ context }) => {
     const languagePair = context.user.selectedLanguagePair?.slug ?? ''
@@ -82,7 +77,7 @@ function DashboardPage() {
   const tab = search.tab ?? 'dashboard'
   const query = search.q ?? ''
   const navigate = useNavigate({ from: Route.fullPath })
-  const setSearch = (next: Partial<z.infer<typeof dashboardSearchSchema>>) =>
+  const setSearch = (next: DashboardSearch) =>
     void navigate({ search: previous => ({ ...previous, ...next }), replace: true })
   // The input follows the keystrokes; the URL catches up after a pause (or changes from outside, e.g. back).
   const {
